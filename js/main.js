@@ -351,6 +351,51 @@
       (g.caption ? '<div class="modal__content"><p>' + esc(g.caption) + "</p></div>" : ""));
   });
 
+  /* ---------- email links ----------
+   * mailto: does nothing on many computers (no default mail app set up),
+   * so clicking Email copies the address and shows a small popup with
+   * options. Phones still open their mail app directly. */
+  var toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  toast.hidden = true;
+  document.body.appendChild(toast);
+  var toastTimer;
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (res, rej) {
+      var t = document.createElement("textarea");
+      t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy") ? res() : rej(); } catch (e) { rej(e); }
+      t.remove();
+    });
+  }
+  function showEmailToast(addr, copied) {
+    toast.innerHTML =
+      '<span class="toast__msg">' + (copied ? "Copied " : "") + "<strong>" + esc(addr) + "</strong></span>" +
+      '<a class="btn btn--sm" href="mailto:' + esc(addr) + '" data-mail-direct>Open mail app</a>' +
+      '<a class="btn btn--sm" href="https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(addr) + '" target="_blank" rel="noopener">Gmail</a>' +
+      '<a class="btn btn--sm" href="https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(addr) + '" target="_blank" rel="noopener">Outlook</a>' +
+      '<button class="icon-btn toast__close" aria-label="Close">✕</button>';
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 8000);
+  }
+  toast.addEventListener("click", function (e) {
+    if (e.target.closest(".toast__close")) { toast.hidden = true; return; }
+    if (e.target.closest("a")) setTimeout(function () { toast.hidden = true; }, 300);
+  });
+  toast.addEventListener("mouseenter", function () { clearTimeout(toastTimer); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="mailto:"]');
+    if (!a || a.hasAttribute("data-mail-direct")) return;
+    if (matchMedia("(pointer: coarse)").matches) return; // phones/tablets: let the mail app open
+    e.preventDefault();
+    var addr = decodeURIComponent(a.getAttribute("href").slice(7).split("?")[0]);
+    copyText(addr).then(function () { showEmailToast(addr, true); }, function () { showEmailToast(addr, false); });
+  });
+
   /* ---------- theme toggle ---------- */
   $("#themeToggle").addEventListener("click", function () {
     var root = document.documentElement;
