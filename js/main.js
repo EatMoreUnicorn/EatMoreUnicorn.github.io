@@ -303,6 +303,39 @@
     if (c) { tlState.kind = c.dataset.kind; renderTimeline(); }
   });
 
+  /* ---------- rolling collages ---------- */
+  (D.collages || []).forEach(function (c, ci) {
+    var imgs = (c.images || []).map(function (x) { return { src: (c.folder || "") + x.file, caption: x.caption || "" }; });
+    if (imgs.length < 3) return;
+    var rows = imgs.length >= 10 ? [imgs.filter(function (_, i) { return i % 2 === 0; }), imgs.filter(function (_, i) { return i % 2 === 1; })] : [imgs];
+    var pIdx = -1;
+    projects.forEach(function (p, i) { if (c.project && p.title === c.project) pIdx = i; });
+    var html = '<section class="section collage" aria-label="' + esc(c.title) + '"><div class="wrap section__head">' +
+      '<h2 class="section__title">' + esc(c.title) + "</h2>" +
+      (pIdx >= 0 ? '<button class="btn btn--sm" data-open="' + pIdx + '">About the project</button>' : "") + "</div>" +
+      (c.subtitle ? '<p class="wrap collage__sub">' + esc(c.subtitle) + "</p>" : "") +
+      rows.map(function (row, ri) {
+        // repeat the row so the loop is seamless and always wider than the screen
+        var reps = Math.max(2, Math.ceil(12 / row.length) * 2);
+        if (reps % 2) reps++;
+        var items = "";
+        for (var k = 0; k < reps; k++) items += row.map(function (g) {
+          return '<figure data-collage="' + ci + '" data-src="' + esc(g.src) + '" data-cap="' + esc(g.caption) + '"' + (k ? ' aria-hidden="true"' : "") +
+            '><img src="' + esc(g.src) + '" alt="' + esc(g.caption) + '">' + (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
+        }).join("");
+        return '<div class="collage__row"><div class="collage__track' + (ri % 2 ? " is-reverse" : "") + '" style="--dur:' + (row.length * 6 * reps / 2) + 's">' + items + "</div></div>";
+      }).join("") + "</section>";
+    $("#collages").insertAdjacentHTML("beforeend", html);
+  });
+  $("#collages").addEventListener("click", function (e) {
+    var o = e.target.closest("[data-open]");
+    if (o) return openProject(projects[+o.dataset.open]);
+    var f = e.target.closest("[data-src]");
+    if (!f) return;
+    openModal('<div class="modal__media modal__media--photo"><img src="' + esc(f.dataset.src) + '" alt="' + esc(f.dataset.cap) + '"></div>' +
+      (f.dataset.cap ? '<div class="modal__content"><p>' + esc(f.dataset.cap) + "</p></div>" : ""));
+  });
+
   /* ---------- gallery ---------- */
   var gallery = D.gallery || [];
   $("#gallery").innerHTML = gallery.map(function (g, i) {

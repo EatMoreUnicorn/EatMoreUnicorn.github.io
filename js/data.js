@@ -177,11 +177,14 @@ window.SITE_DATA = {
       summary:
         "An algorithmic art generator that turns sound data into unique, customizable art pieces.",
       details: [
+        "Paste a YouTube link and MuseArt downloads the song, analyzes it with librosa, and paints a 1400×700 piece from the audio's features.",
+        "Layered generative art with 12 color palettes (Warm, Ocean, Vaporwave, Inferno and more) that can be set per layer or randomized.",
+        "Tkinter desktop app with live preview, keyboard shortcuts and PNG export.",
         "Built with Layda for the Kappa Theta Pi Nu Chapter.",
       ],
-      tags: ["Python", "Sound design", "Generative art", "Team project"],
-      image: "",
-      repo: "",
+      tags: ["Python", "librosa", "Tkinter", "Audio analysis", "Generative art", "Team project", "Kappa Theta Pi"],
+      image: "images/projects/museart.jpg", // "Caravan", generated from the song
+      repo: "https://github.com/EatMoreUnicorn/MuseArt",
       demo: "",
     },
     {
@@ -366,11 +369,45 @@ window.SITE_DATA = {
   ],
 
   /* PHOTO GALLERY — add as many as you like */
+  /*
+   * ROLLING COLLAGES — an auto-scrolling strip of images under Projects.
+   * Put images in images/museart/ and list their file names below.
+   * The strip appears once there are at least 3 images; with 10+ it
+   * becomes two rows scrolling in opposite directions.
+   */
+  collages: [
+    {
+      title: "MuseArt gallery",
+      subtitle: "Every piece is generated from a song. Hover to pause, click to enlarge.",
+      project: "MuseArt", // title of the project it belongs to ("" for none)
+      folder: "images/museart/",
+      images: [
+        { file: "caravan.jpg", caption: "Caravan" },
+        { file: "dblock-stefan-bla-bla.jpg", caption: "D-Block & S-te-Fan – Bla Bla" },
+        { file: "fall-out-boy-immortals.jpg", caption: "Fall Out Boy – Immortals" },
+        { file: "karma-chameleon.jpg", caption: "Culture Club – Karma Chameleon" },
+        { file: "resort-island-sunshine.jpg", caption: "Resort Island – Can You Feel The Sunshine" },
+        { file: "rick-astley-never-gonna-give-you-up.jpg", caption: "Rick Astley – Never Gonna Give You Up" },
+        { file: "road-train-2.jpg", caption: "Road Train (v2)" },
+        { file: "road-train-3.jpg", caption: "Road Train (v3)" },
+        { file: "sure-sure-funky-galileo-2.jpg", caption: "Sure Sure – Funky Galileo (v2)" },
+        { file: "sure-sure-funky-galileo.jpg", caption: "Sure Sure – Funky Galileo" },
+        { file: "tame-impala-loser.jpg", caption: "Tame Impala – Loser" },
+        { file: "tame-impala-less-i-know-1.jpg", caption: "Tame Impala – The Less I Know The Better" },
+        { file: "tame-impala-less-i-know-4.jpg", caption: "Tame Impala – The Less I Know The Better (v4)" },
+        { file: "jamiroquai-virtual-insanity.jpg", caption: "Jamiroquai – Virtual Insanity" },
+        { file: "woah.jpg", caption: "Woah" },
+        // add more: { file: "song.jpg", caption: "Artist – Song" },
+      ],
+    },
+  ],
+
   gallery: [
     // Add more: { src: "images/gallery/your-photo.jpg", caption: "What it shows" },
     { src: "images/projects/joykey.jpg", caption: "The JoyKey, signed after the IEEE expo" },
     { src: "images/projects/lab-robot.jpg", caption: "Electronic Design Lab robot" },
     { src: "images/projects/blackjack.jpg", caption: "Blackjack running on the STM32F429" },
     { src: "images/projects/pcb-board3.jpg", caption: "ECEN 3730 Board 3, the Golden Arduino" },
+    { src: "images/projects/museart.jpg", caption: "MuseArt's take on the song \"Caravan\"" },
   ],
 };
