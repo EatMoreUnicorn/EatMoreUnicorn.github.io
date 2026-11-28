@@ -77,7 +77,7 @@
     email: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   };
   function linkAttrs(url) {
-    return /^https?:|\.pdf$/i.test(url) ? ' target="_blank" rel="noopener"' : "";
+    return /^https?:|\.pdf(\?|$)/i.test(url) ? ' target="_blank" rel="noopener"' : "";
   }
   $("#heroLinks").innerHTML = P.links.map(function (l, i) {
     var icon = l.icon === "github" ? gitIcon.replace(/14/g, "16") : ICONS[l.icon] || "";
