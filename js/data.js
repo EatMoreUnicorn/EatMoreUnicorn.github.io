@@ -30,7 +30,7 @@ window.SITE_DATA = {
     // Buttons on the home page, in order. The first one is highlighted.
     // To update the resume, replace Brooks_Connor_Resume.pdf next to index.html.
     links: [
-      { label: "Resume", url: "Brooks_Connor_Resume.pdf", icon: "resume" },
+      { label: "Resume", url: "Brooks_Connor_Resume.pdf?v=2", icon: "resume" }, // bump ?v= when you replace the PDF so browsers fetch the new one
       { label: "LinkedIn", url: "https://www.linkedin.com/in/connor-brooks-ecen/", icon: "linkedin" },
       { label: "GitHub", url: "https://github.com/EatMoreUnicorn", icon: "github" },
       { label: "Email", url: "mailto:connormbrooks@icloud.com", icon: "email" },
