@@ -44,6 +44,12 @@ window.SITE_DATA = {
       "I'm an Electrical and Computer Engineering student at the University of Colorado Boulder (minor in Computer Science), graduating May 2027. Most of my work lives where hardware meets software: bare-metal C and FreeRTOS on ARM Cortex-M, Verilog on FPGAs, and the analog circuits underneath it all.",
       "Right now I'm a student research assistant in the Peleg Lab at BioFrontiers, building a machine-learning pipeline that turns hours of hand-labeling honeycomb images into minutes. I've also spent two years as a course assistant helping 150+ students debug circuits and Verilog.",
     ],
+    /* "Outside the lab" — the personal side, shown under the bio */
+    personal: {
+      text:
+        "In my free time I'm usually around a table: board games, card games, and running Dungeons & Dragons campaigns, which I've been doing as a Dungeon Master for over 10 years. I also love reading, painting miniatures and playing video games.",
+      hobbies: ["🐉 Running D&D (10+ years)", "🎲 Board games", "🃏 Card games", "📚 Reading", "🖌️ Painting miniatures", "🎮 Video games"],
+    },
     facts: [
       { label: "School", value: "CU Boulder, B.S. ECE" },
       { label: "Minor", value: "Computer Science" },

@@ -92,7 +92,9 @@
 
   /* ---------- about ---------- */
   var A = D.about;
-  $("#aboutBio").innerHTML = A.paragraphs.map(function (p) { return "<p>" + hl(p) + "</p>"; }).join("");
+  $("#aboutBio").innerHTML = A.paragraphs.map(function (p) { return "<p>" + hl(p) + "</p>"; }).join("") +
+    (A.personal ? '<div class="about__personal"><h3>Outside the lab</h3><p>' + hl(A.personal.text) + '</p>' +
+      '<div class="pills">' + (A.personal.hobbies || []).map(function (h) { return '<span class="pill">' + esc(h) + "</span>"; }).join("") + "</div></div>" : "");
   $("#aboutFacts").innerHTML = A.facts.map(function (f) {
     return "<div><dt>" + esc(f.label) + "</dt><dd>" + esc(f.value) + "</dd></div>";
   }).join("");

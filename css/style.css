@@ -158,6 +158,8 @@ mark { background: var(--gold-soft); color: inherit; border-radius: 3px; padding
 /* About */
 .about { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
 .about__bio { padding: 28px; display: grid; gap: 14px; color: var(--text-2); font-size: 16.5px; }
+.about__personal { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 4px; display: grid; gap: 10px; }
+.about__personal h3 { font-size: 15px; font-weight: 700; color: var(--text); }
 .about__facts { padding: 24px 26px; }
 .about__facts dl { margin: 0; display: grid; gap: 14px; }
 .about__facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
