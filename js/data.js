@@ -81,8 +81,8 @@ window.SITE_DATA = {
       type: "project",
       featured: true,
       award: "1st Place — KTP Fall 2026 Expo",
-      start: "2026-08", // guess: Fall 2026 semester
-      end: "2026-11", // guess: month of the expo
+      start: "2026-08",
+      end: "2026-11",
       summary:
         "A pirate-themed minigame built with Cadence Fong and Cole Egan. Took first place at the Kappa Theta Pi Fall 2026 Expo.",
       details: [
@@ -315,7 +315,7 @@ window.SITE_DATA = {
       title: "Ship Happens wins 1st place",
       org: "Kappa Theta Pi Fall 2026 Expo",
       kind: "award",
-      start: "2026-11", // guess: month of the expo
+      start: "2026-11",
       end: "",
       summary: "Pirate minigame Ship Happens, built with Cadence Fong and Cole Egan, took first place.",
       details: [],
