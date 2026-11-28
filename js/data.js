@@ -122,10 +122,10 @@ window.SITE_DATA = {
       start: "2026-01",
       end: "2026-05",
       summary:
-        "An STL file generator that introduces young students to 3D modeling: build something Minecraft-style and export a printable STL.",
+        "An STL file generator, built with Austin Lammers, that introduces young students to 3D modeling: build something Minecraft-style and export a printable STL.",
       details: [
         "Lets users generate an STL file of a block-based creation, ready for 3D printing.",
-        "Built with Austin for the Kappa Theta Pi Nu Chapter.",
+        "Built with Austin Lammers for the Kappa Theta Pi Nu Chapter.",
         "Won first place at the Kappa Theta Pi Spring 2026 Expo.",
       ],
       tags: ["C", "STL", "3D printing", "Education", "Team project", "Kappa Theta Pi"],
