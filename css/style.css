@@ -273,6 +273,9 @@ button.pill:hover { border-color: var(--accent); color: var(--accent); }
 .modal__media img { width: 100%; height: 100%; object-fit: cover; }
 .modal__media--photo { aspect-ratio: auto; background: #000; }
 .modal__media--photo img { object-fit: contain; max-height: 80vh; margin: 0 auto; }
+.modal__media--3d { cursor: grab; background: radial-gradient(circle at 50% 40%, var(--surface), var(--surface-2)); }
+.modal__media--3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.modal__hint { font-size: 12.5px; color: var(--muted); text-align: center; margin: 8px 0 -8px; }
 .modal__content { padding: 24px 28px 28px; display: grid; gap: 12px; }
 .modal__content h3 { font-size: 24px; font-weight: 800; }
 .modal__content ul { margin: 0; padding-left: 20px; color: var(--text-2); }

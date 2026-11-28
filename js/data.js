@@ -26,7 +26,7 @@ window.SITE_DATA = {
     tagline:
       "Embedded systems, real-time firmware and digital design. I like building things you can hold, and the software that makes them work.",
     location: "Boulder, CO · Open to relocation",
-    photo: "", // TODO: add a headshot, e.g. "images/headshot.jpg"
+    photo: "images/headshot.jpg",
     // Buttons on the home page, in order. The first one is highlighted.
     // To update the resume, replace Brooks_Connor_Resume.pdf next to index.html.
     links: [
@@ -84,7 +84,7 @@ window.SITE_DATA = {
         "Won first place at the expo.",
       ],
       tags: ["Game", "Team project", "Kappa Theta Pi"],
-      image: "", // add a screenshot, e.g. "images/projects/ship-happens.jpg"
+      image: "images/projects/ship-happens.jpg",
       repo: "https://github.com/cadence101004/KTPProjectFall2026/tree/main",
       demo: "",
     },
@@ -123,7 +123,8 @@ window.SITE_DATA = {
         "Won first place at the Kappa Theta Pi Spring 2026 Expo.",
       ],
       tags: ["C", "STL", "3D printing", "Education", "Team project", "Kappa Theta Pi"],
-      image: "", // the yellow block render from LinkedIn would look great here
+      image: "images/projects/mineprint.jpg",
+      model: "models/desert_temple.stl", // optional: STL shown in an interactive 3D viewer
       repo: "",
       demo: "",
     },
@@ -141,7 +142,7 @@ window.SITE_DATA = {
         "Touch input on an STMPE811 resistive controller mapped to hit, stand and menu actions.",
       ],
       tags: ["Bare-metal C", "STM32", "ARM Cortex-M4", "Interrupts", "Game"],
-      image: "",
+      image: "images/projects/blackjack.jpg",
       repo: "",
       demo: "",
     },
@@ -157,7 +158,7 @@ window.SITE_DATA = {
         "Designed and built the analog signal chain and motor control from scratch on breadboards.",
       ],
       tags: ["Analog circuits", "Robotics", "Circuit design", "Reporting & analysis"],
-      image: "", // robot photos from LinkedIn would fit here
+      image: "images/projects/lab-robot.jpg",
       repo: "",
       demo: "",
     },
@@ -192,7 +193,8 @@ window.SITE_DATA = {
         "Awarded Best in Show by IEEE among 20+ competing teams.",
       ],
       tags: ["C", "Firmware", "Assistive tech", "3D printing", "Leadership", "Team project"],
-      image: "", // expo photo from LinkedIn would fit here
+      image: "images/projects/joykey.jpg",
+      imagePosition: "center 20%", // optional: which part of the photo to keep when cropped
       repo: "",
       demo: "",
     },
@@ -249,7 +251,7 @@ window.SITE_DATA = {
         "My PCB arrived late, so with TA approval measurements were taken on a classmate's board built to the same spec.",
       ],
       tags: ["PCB", "NE555", "Analog circuits", "Oscilloscope"],
-      image: "",
+      image: "images/projects/pcb-board1.jpg",
       report: "lab-reports/CBrooks_Board1_ECEN3730.pdf",
     },
   ],
@@ -359,10 +361,10 @@ window.SITE_DATA = {
 
   /* PHOTO GALLERY — add as many as you like */
   gallery: [
-    // TODO: replace these placeholders with real photos
-    { src: "", caption: "JoyKey at the IEEE expo" },
-    { src: "", caption: "Electronic Design Lab robot" },
-    { src: "", caption: "Ship Happens expo" },
-    { src: "", caption: "Marble maze on the STM32" },
+    // Add more: { src: "images/gallery/your-photo.jpg", caption: "What it shows" },
+    { src: "images/projects/joykey.jpg", caption: "The JoyKey, signed after the IEEE expo" },
+    { src: "images/projects/lab-robot.jpg", caption: "Electronic Design Lab robot" },
+    { src: "images/projects/blackjack.jpg", caption: "Blackjack running on the STM32F429" },
+    { src: "images/projects/pcb-board3.jpg", caption: "ECEN 3730 Board 3, the Golden Arduino" },
   ],
 };

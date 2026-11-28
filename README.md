@@ -17,6 +17,12 @@ Double-click `index.html`, or for a closer match to GitHub Pages run
 - **Projects:** `repo`, `demo` and `report` links are optional; buttons only
   appear when filled in. `award` adds a 🏆 ribbon and the "Award winners" filter.
   `featured: true` sorts it first.
+- **3D models:** put an `.stl` in `models/` and add `model: "models/name.stl"` to a
+  project. It gets a "3D model" button with an interactive viewer and a download link.
+  The viewer only works on the live site or `python -m http.server`, not when
+  double-clicking `index.html`.
+- **Photo crop:** cards crop photos to 16:9 from the center. Add
+  `imagePosition: "center 20%"` to a project to keep a different part in view.
 - **Resume:** the Resume button opens `Brooks_Connor_Resume.pdf`. To update it,
   replace that file (keep the same name).
 - **Home page buttons:** the `links` list in `profile` (Resume, LinkedIn, GitHub, Email).

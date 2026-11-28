@@ -53,8 +53,8 @@
   function placeholder(label) {
     return '<div class="ph"><span>' + esc(label) + "</span></div>";
   }
-  function img(src, alt, label) {
-    return src ? '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">' : placeholder(label || "Photo coming soon");
+  function img(src, alt, label, pos) {
+    return src ? '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy"' + (pos ? ' style="object-position:' + esc(pos) + '"' : "") + ">" : placeholder(label || "Photo coming soon");
   }
   function sortKey(d) { return d === "present" ? "9999-99" : d || ""; }
 
@@ -138,12 +138,13 @@
     if (p.repo) actions.push('<a class="btn btn--sm" href="' + esc(p.repo) + '" target="_blank" rel="noopener">' + gitIcon + " Code</a>");
     if (p.report) actions.push('<a class="btn btn--sm" href="' + esc(p.report) + '" target="_blank" rel="noopener">📄 Report</a>');
     if (p.demo) actions.push('<a class="btn btn--sm" href="' + esc(p.demo) + '" target="_blank" rel="noopener">▶ Demo</a>');
+    if (p.model) actions.push('<button class="btn btn--sm" data-open="' + projects.indexOf(p) + '">🧊 3D model</button>');
     actions.push('<button class="btn btn--sm" data-open="' + projects.indexOf(p) + '">Details</button>');
 
     return '<article class="card proj">' +
       (p.award ? '<span class="ribbon">🏆 ' + esc(p.award) + "</span>" : "") +
       (isLab ? '<span class="type-badge">Lab report</span>' : "") +
-      '<div class="proj__media" data-open="' + projects.indexOf(p) + '">' + img(p.image, p.title, isLab ? "Lab report" : "Project image") + "</div>" +
+      '<div class="proj__media" data-open="' + projects.indexOf(p) + '">' + img(p.image, p.title, isLab ? "Lab report" : "Project image", p.imagePosition) + "</div>" +
       '<div class="proj__body">' +
         '<div class="proj__date">' + esc(fmtRange(p.start, p.end)) + (p.course ? " · " + esc(p.course) : "") + "</div>" +
         '<h3 class="proj__title"><button data-open="' + projects.indexOf(p) + '">' + hl(p.title, ts) + "</button></h3>" +
@@ -201,8 +202,10 @@
     if (p.repo) links.push('<a class="btn btn--sm" href="' + esc(p.repo) + '" target="_blank" rel="noopener">' + gitIcon + " View code</a>");
     if (p.report) links.push('<a class="btn btn--sm" href="' + esc(p.report) + '" target="_blank" rel="noopener">📄 Read report</a>');
     if (p.demo) links.push('<a class="btn btn--sm" href="' + esc(p.demo) + '" target="_blank" rel="noopener">▶ Demo</a>');
+    if (p.model) links.push('<a class="btn btn--sm" href="' + esc(p.model) + '" download>⬇ Download STL</a>');
     openModal(
-      '<div class="modal__media">' + img(p.image, p.title, "Project image") + "</div>" +
+      '<div class="modal__media' + (p.model ? ' modal__media--3d" id="modelView' : "") + '">' + img(p.image, p.title, "Project image", p.imagePosition) + "</div>" +
+      (p.model ? '<p class="modal__hint" id="modelHint">Loading 3D model…</p>' : "") +
       '<div class="modal__content">' +
         (p.award ? '<span class="ribbon">🏆 ' + esc(p.award) + "</span>" : "") +
         "<h3>" + hl(p.title) + "</h3>" +
@@ -213,7 +216,32 @@
         (links.length ? '<div class="proj__actions">' + links.join("") + "</div>" : "") +
       "</div>"
     );
+    if (p.model) loadModel(p.model);
   }
+
+  /* ---------- 3D model (STL) viewer ---------- */
+  var disposeModel = null;
+  function loadModel(url) {
+    var view = $("#modelView"), hint = $("#modelHint");
+    function fail() {
+      hint.textContent = location.protocol === "file:"
+        ? "The 3D viewer runs once the site is online (it can't load from a file on your computer)."
+        : "Couldn't load the 3D model. You can still download the STL below.";
+    }
+    if (location.protocol === "file:") return fail();
+    import(new URL("js/stl-viewer.js", document.baseURI).href)
+      .then(function (m) { return m.showSTL(view, url); })
+      .then(function (dispose) {
+        if (!modal.open || !document.body.contains(view)) return dispose();
+        disposeModel = dispose;
+        hint.textContent = "Drag to rotate · scroll to zoom";
+      })
+      .catch(function (e) { console.warn(e); fail(); });
+  }
+  modal.addEventListener("close", function () {
+    if (disposeModel) { disposeModel(); disposeModel = null; }
+  });
+
   $("#modalClose").addEventListener("click", function () { modal.close(); });
   modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
 
